@@ -2,13 +2,19 @@ using CausalML
 using Test
 using Aqua
 using JET
+using Documenter
+using LinearAlgebra
+using Statistics
+
+include("test_forests/test_forests.jl")
 
 @testset "CausalML.jl" begin
     @testset "Code quality (Aqua.jl)" begin
         Aqua.test_all(CausalML)
     end
     @testset "Code linting (JET.jl)" begin
-        JET.test_package(CausalML; target_defined_modules = true)
+        JET.test_package(CausalML; toplevel_logger=nothing)
     end
-    # Write your tests here.
 end
+
+DocMeta.setdocmeta!(CausalML, :DocTestSetup, :(using CausalELM); recursive=true)
