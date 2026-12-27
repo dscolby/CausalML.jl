@@ -5,6 +5,7 @@ using JET
 using Documenter
 using LinearAlgebra
 using Statistics
+using Random
 
 include("test_forests/test_forests.jl")
 
