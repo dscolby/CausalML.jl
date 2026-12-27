@@ -14,7 +14,7 @@ include("test_forests/test_forests.jl")
         Aqua.test_all(CausalML)
     end
     @testset "Code linting (JET.jl)" begin
-        JET.test_package(CausalML; toplevel_logger=nothing)
+        JET.test_package(CausalML; target_modules=(CausalML,), toplevel_logger=nothing)
     end
 end
 
