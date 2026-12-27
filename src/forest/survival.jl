@@ -90,6 +90,7 @@ function rmst_ipcw(
     min_censor_survival::Real=1e-6,
 )
     n = length(time)
+
     length(grid) >= 2 || throw(ArgumentError("Grid needs at least two points."))
 
     size(censor_survival) == (n, length(grid)) ||
@@ -103,11 +104,8 @@ function rmst_ipcw(
         throw(ArgumentError("Censoring survival probability is too small."))
 
     # Trapezoidal integration weights
-    Δ = diff(grid)
-    weights = similar(grid, Float64)
-
-    weights[1] = Δ[1] / 2
-    weights[end] = Δ[end] / 2
+    Δ, weights = diff(grid), similar(grid, Float64)
+    weights[1], weights[end] = Δ[1] / 2, Δ[end] / 2
 
     for j in 2:(length(grid) - 1)
         weights[j] = (grid[j + 1] - grid[j - 1]) / 2
