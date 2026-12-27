@@ -1,5 +1,4 @@
 module CausalML
-
 include("interface.jl")
 include("forest/split_search.jl")
 include("forest/splitting_criteria.jl")
